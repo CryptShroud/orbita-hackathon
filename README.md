@@ -10,8 +10,8 @@ Código del producto: <https://github.com/os-devsec/edutech26-t3-oreo>
 
 | Archivo | Qué es |
 | --- | --- |
-| `index.html` | La página. HTML y CSS, sin JavaScript. Las imágenes, el video y las tipografías están en `assets/`. |
-| `plano.html` | La misma página en un solo archivo, sin animaciones y con todo embebido. Se abre con doble clic. |
+| `index.html` | La página. HTML, CSS y un poco de JavaScript propio, sin librerías: animaciones al bajar, pestañas del panel, el mes que avanza con el scroll y la calculadora del radar. Sin JavaScript se ve completa. Las imágenes, el video y las tipografías están en `assets/`. |
+| `plano.html` | La misma página en un solo archivo, sin JavaScript ni animaciones y con todo embebido. Se abre con doble clic. |
 | `assets/` | Capturas del panel (WebP), páginas de los reportes PDF, video, tipografías e imagen para compartir el enlace. |
 | `src/` | La plantilla y el script que generan los dos HTML. |
 
