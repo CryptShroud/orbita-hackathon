@@ -69,31 +69,25 @@ p{margin:0}
 @keyframes rise{from{transform:translateY(28px);filter:blur(8px)}to{transform:none;filter:none}}
 
 /* sistema orbital del hero */
-.orrery{position:absolute;left:50%;top:50%;width:1500px;height:1500px;transform:translate(-50%,-50%);z-index:-1;opacity:.75}
-.orrery .ring{position:absolute;left:50%;top:50%;border:1px solid rgba(238,243,239,.08);border-radius:50%;transform:translate(-50%,-50%) rotateX(72deg) rotateZ(0);}
-.orb{position:absolute;inset:0;transform-style:preserve-3d;perspective:1600px}
-.spin{position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%);animation:spin linear infinite}
-.spin i{position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;background:var(--halo);box-shadow:0 0 18px 2px rgba(79,209,197,.7)}
-.spin i.l{background:var(--senal);box-shadow:0 0 22px 3px rgba(199,244,100,.8)}
-@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
-.tilt{position:absolute;inset:0;transform:rotateX(70deg) rotateZ(-18deg);transform-style:preserve-3d}
+.orrery{position:absolute;left:50%;top:0;width:1600px;height:1000px;transform:translateX(-50%);z-index:-1;opacity:.9;pointer-events:none}
+.forb{position:absolute;left:50%;top:50%;width:1600px;height:1000px;transform:translate(-50%,-50%);z-index:-1;opacity:.7;pointer-events:none}
 
 /* producto */
-.product{position:relative;margin-top:80px;width:100%;max-width:1180px;perspective:2000px}
-.browser{border-radius:18px;background:linear-gradient(180deg,rgba(238,243,239,.14),rgba(238,243,239,.03));padding:1px;box-shadow:0 60px 120px -40px rgba(0,0,0,.9),0 0 120px -30px rgba(14,124,102,.6);transform:rotateX(14deg) scale(.96);transform-origin:50% 0;animation:tiltin 1.4s cubic-bezier(.16,1,.3,1) .2s both}
-@keyframes tiltin{from{transform:rotateX(28deg) scale(.9) translateY(40px)}to{transform:rotateX(14deg) scale(.96)}}
-.browser-in{border-radius:17px;overflow:hidden;background:#0A1A1E}
+.product{position:relative;margin-top:84px;width:100%;max-width:1080px}
+.browser{border-radius:20px;padding:1px;background:linear-gradient(160deg,rgba(199,244,100,.55),rgba(79,209,197,.25) 35%,rgba(238,243,239,.08) 70%);box-shadow:0 50px 120px -40px rgba(0,0,0,.95),0 0 140px -40px rgba(14,124,102,.75);animation:pop 1.3s cubic-bezier(.16,1,.3,1) .25s both}
+@keyframes pop{from{transform:translateY(46px) scale(.96)}to{transform:none}}
+.browser-in{border-radius:19px;overflow:hidden;background:#0A1A1E}
 .chrome{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#0D2227;border-bottom:1px solid var(--line)}
 .chrome i{width:11px;height:11px;border-radius:50%;background:#2A464B;display:block}
-.chrome .url{margin-left:16px;flex:1;max-width:420px;font-family:var(--mono);font-size:12px;color:var(--muted);background:rgba(238,243,239,.05);border-radius:8px;padding:6px 12px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.product::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:45%;background:linear-gradient(180deg,rgba(5,15,18,0),var(--void) 92%);pointer-events:none}
+.chrome .url{margin-right:auto;margin-left:16px;flex:1;max-width:420px;font-family:var(--mono);font-size:12px;color:var(--muted);background:rgba(238,243,239,.05);border-radius:8px;padding:6px 12px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.product::after{content:"";position:absolute;left:-2px;right:-2px;bottom:-2px;height:18%;background:linear-gradient(180deg,rgba(5,15,18,0),var(--void));pointer-events:none;border-radius:0 0 20px 20px}
 .float{position:absolute;z-index:3;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:rgba(13,34,39,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line2);box-shadow:0 20px 50px -20px rgba(0,0,0,.8);text-align:left;font-size:14px;animation:bob 6s ease-in-out infinite}
 .float b{display:block;font-size:14px}
 .float span{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
 .float .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none}
-.f1{left:-28px;top:18%}.f2{right:-34px;top:8%;animation-delay:-2s}.f3{right:4%;top:54%;animation-delay:-4s}
+.f1{left:-96px;bottom:12%}.f2{right:-96px;top:-26px;animation-delay:-2s}.f3{right:-80px;bottom:30%;animation-delay:-4s}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-@media (max-width:900px){.float{display:none}}
+@media (max-width:1260px){.float{display:none}}
 
 /* marquee */
 .logos{padding-block:30px 70px;position:relative}
@@ -299,12 +293,10 @@ code{font-family:var(--mono);font-size:.84em;background:rgba(238,243,239,.07);pa
 .final h2{font-size:clamp(48px,8vw,116px);letter-spacing:-.055em;line-height:.95}
 .final p{color:var(--muted);font-size:19px;margin:26px auto 0;max-width:52ch}
 .final .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:40px}
-.final .big-orb{position:absolute;left:50%;top:50%;width:900px;height:900px;transform:translate(-50%,-50%);z-index:-1}
-.final .big-orb .spin{border:1px solid rgba(238,243,239,.07)}
 footer{border-top:1px solid var(--line);padding-block:36px 44px;color:var(--dim);font-family:var(--mono);font-size:12px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}html{scroll-behavior:auto}.browser{transform:rotateX(10deg) scale(.97)}}
+@media (prefers-reduced-motion:reduce){.orrery circle,.forb circle{display:none}*,*::before,*::after{animation:none !important;transition:none !important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -317,6 +309,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <path d="M57.6 18.4 A29 11.5 -28 0 1 6.4 45.6" fill="none" stroke="#EEF3EF" stroke-width="3.4" stroke-linecap="round"/>
     <circle cx="44.3" cy="15.5" r="5.4" fill="#C7F464" stroke="var(--k,#050F12)" stroke-width="2.6" paint-order="stroke"/>
   </symbol>
+  <radialGradient id="coreglow"><stop offset="0" stop-color="#C7F464" stop-opacity=".35"/><stop offset="1" stop-color="#C7F464" stop-opacity="0"/></radialGradient>
   <linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#C7F464"/><stop offset=".55" stop-color="#F2B33D"/><stop offset=".8" stop-color="#E8604C"/><stop offset="1" stop-color="#4FD1C5"/></linearGradient>
 </defs></svg>
 
@@ -342,12 +335,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <main>
 <section class="hero" id="inicio">
   <div class="bgfx"><div class="grid"></div><div class="aura"></div></div>
-  <div class="orrery" aria-hidden="true"><div class="tilt">
-    <div class="spin" style="width:520px;height:520px;animation-duration:26s;border:1px solid rgba(238,243,239,.10)"><i class="l"></i></div>
-    <div class="spin" style="width:820px;height:820px;animation-duration:42s;border:1px solid rgba(238,243,239,.08)"><i></i></div>
-    <div class="spin" style="width:1120px;height:1120px;animation-duration:64s;animation-direction:reverse;border:1px solid rgba(238,243,239,.07)"><i></i></div>
-    <div class="spin" style="width:1420px;height:1420px;animation-duration:90s;border:1px solid rgba(238,243,239,.05)"><i class="l"></i></div>
-  </div></div>
+  <svg class="orrery" viewBox="0 0 1600 1000" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><g transform="rotate(-14 800.0 500.0)"><path id="orrery-o0" d="M500.0,500.0 a300,99.0 0 1,1 600,0 a300,99.0 0 1,1 -600,0" fill="none" stroke="rgba(238,243,239,0.110)" stroke-width="1.2"/><circle r="6" fill="#C7F464"><animateMotion dur="30s" repeatCount="indefinite" begin="-0.0s"><mpath href="#orrery-o0"/></animateMotion></circle><circle r="4.5" fill="#4FD1C5"><animateMotion dur="30s" repeatCount="indefinite" begin="-15.0s"><mpath href="#orrery-o0"/></animateMotion></circle><path id="orrery-o1" d="M330.0,500.0 a470,155.1 0 1,0 940,0 a470,155.1 0 1,0 -940,0" fill="none" stroke="rgba(238,243,239,0.095)" stroke-width="1.2"/><circle r="4.5" fill="#4FD1C5"><animateMotion dur="46s" repeatCount="indefinite" begin="-11.5s"><mpath href="#orrery-o1"/></animateMotion></circle><path id="orrery-o2" d="M160.0,500.0 a640,211.20000000000002 0 1,1 1280,0 a640,211.20000000000002 0 1,1 -1280,0" fill="none" stroke="rgba(238,243,239,0.080)" stroke-width="1.2"/><circle r="6" fill="#C7F464"><animateMotion dur="64s" repeatCount="indefinite" begin="-0.0s"><mpath href="#orrery-o2"/></animateMotion></circle><circle r="4.5" fill="#4FD1C5"><animateMotion dur="64s" repeatCount="indefinite" begin="-32.0s"><mpath href="#orrery-o2"/></animateMotion></circle><path id="orrery-o3" d="M-10.0,500.0 a810,267.3 0 1,0 1620,0 a810,267.3 0 1,0 -1620,0" fill="none" stroke="rgba(238,243,239,0.065)" stroke-width="1.2"/><circle r="4.5" fill="#4FD1C5"><animateMotion dur="90s" repeatCount="indefinite" begin="-22.5s"><mpath href="#orrery-o3"/></animateMotion></circle></g></svg>
   <div class="wrap">
     <span class="pill"><b>Nuevo</b> Hackathon EduTech 2026 · Equipo 3 · Oreo</span>
     <h1><span class="ln">Ninguna familia</span><span class="ln grad">sale de órbita.</span></h1>
@@ -692,10 +680,7 @@ Supabase n8n_app · WaFloW · Claude / Gemini
 
 <section class="final">
   <div class="bgfx"><div class="grid"></div><div class="aura" style="top:auto;bottom:-300px"></div></div>
-  <div class="big-orb" aria-hidden="true"><div class="tilt">
-    <div class="spin" style="width:600px;height:600px;animation-duration:30s"><i class="l"></i></div>
-    <div class="spin" style="width:880px;height:880px;animation-duration:50s;animation-direction:reverse"><i></i></div>
-  </div></div>
+  <svg class="forb" viewBox="0 0 1600 1000" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><g transform="rotate(-14 800.0 500.0)"><path id="forb-o0" d="M470.0,500.0 a330,108.9 0 1,1 660,0 a330,108.9 0 1,1 -660,0" fill="none" stroke="rgba(238,243,239,0.110)" stroke-width="1.2"/><circle r="6" fill="#C7F464"><animateMotion dur="34s" repeatCount="indefinite" begin="-0.0s"><mpath href="#forb-o0"/></animateMotion></circle><circle r="4.5" fill="#4FD1C5"><animateMotion dur="34s" repeatCount="indefinite" begin="-17.0s"><mpath href="#forb-o0"/></animateMotion></circle><path id="forb-o1" d="M280.0,500.0 a520,171.6 0 1,0 1040,0 a520,171.6 0 1,0 -1040,0" fill="none" stroke="rgba(238,243,239,0.095)" stroke-width="1.2"/><circle r="4.5" fill="#4FD1C5"><animateMotion dur="52s" repeatCount="indefinite" begin="-13.0s"><mpath href="#forb-o1"/></animateMotion></circle><path id="forb-o2" d="M100.0,500.0 a700,231.0 0 1,1 1400,0 a700,231.0 0 1,1 -1400,0" fill="none" stroke="rgba(238,243,239,0.080)" stroke-width="1.2"/><circle r="6" fill="#C7F464"><animateMotion dur="70s" repeatCount="indefinite" begin="-0.0s"><mpath href="#forb-o2"/></animateMotion></circle><circle r="4.5" fill="#4FD1C5"><animateMotion dur="70s" repeatCount="indefinite" begin="-35.0s"><mpath href="#forb-o2"/></animateMotion></circle></g></svg>
   <div class="wrap">
     <h2 class="reveal">Ninguna familia<br><span class="grad">sale de órbita.</span></h2>
     <p class="reveal">Cobranza que acompaña, un radar que avisa a tiempo y reportes que se hacen solos. Construido en el Hackathon EduTech 2026.</p>
