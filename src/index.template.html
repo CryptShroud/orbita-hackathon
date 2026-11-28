@@ -685,8 +685,8 @@ footer a{color:var(--suave)}
 <div class="hecho-con" aria-label="Tecnologías">
   <p>Hecho con</p>
   <div class="marq"><div>
-    <span>Supabase</span><span>PostgreSQL</span><span>n8n</span><span>FastAPI</span><span>React</span><span>TypeScript</span><span>WhatsApp</span><span>Claude</span><span>Gemini</span><span>Gotenberg</span><span>Railway</span><span>AWS</span>
-    <span aria-hidden="true">Supabase</span><span aria-hidden="true">PostgreSQL</span><span aria-hidden="true">n8n</span><span aria-hidden="true">FastAPI</span><span aria-hidden="true">React</span><span aria-hidden="true">TypeScript</span><span aria-hidden="true">WhatsApp</span><span aria-hidden="true">Claude</span><span aria-hidden="true">Gemini</span><span aria-hidden="true">Gotenberg</span><span aria-hidden="true">Railway</span><span aria-hidden="true">AWS</span>
+    <span>Supabase</span><span>PostgreSQL</span><span>n8n</span><span>FastAPI</span><span>React</span><span>TypeScript</span><span>WhatsApp</span><span>Claude</span><span>Gemini</span><span>Gotenberg</span><span>Servidores propios</span>
+    <span aria-hidden="true">Supabase</span><span aria-hidden="true">PostgreSQL</span><span aria-hidden="true">n8n</span><span aria-hidden="true">FastAPI</span><span aria-hidden="true">React</span><span aria-hidden="true">TypeScript</span><span aria-hidden="true">WhatsApp</span><span aria-hidden="true">Claude</span><span aria-hidden="true">Gemini</span><span aria-hidden="true">Gotenberg</span><span aria-hidden="true">Servidores propios</span>
   </div></div>
 </div>
 
@@ -1199,11 +1199,11 @@ footer a{color:var(--suave)}
       <span><b>panel</b>React 19 · TypeScript · Vite · Tailwind 4</span>
       <span><b>api</b>Python 3.11 · FastAPI · SQLAlchemy</span>
       <span><b>datos</b>Supabase · PostgreSQL · RLS</span>
-      <span><b>automatización</b>n8n en Railway</span>
+      <span><b>automatización</b>n8n autoalojado</span>
       <span><b>canal</b>WhatsApp con WaFloW · correo</span>
       <span><b>ia</b>Claude · Gemini</span>
       <span><b>pdf</b>Gotenberg</span>
-      <span><b>nube</b>AWS: EC2, S3 y CloudFront</span>
+      <span><b>infraestructura</b>servidores propios</span>
     </div>
   </div>
 </section>
@@ -1215,22 +1215,19 @@ footer a{color:var(--suave)}
     <header class="tit c">
       <span class="chip" data-r><i></i>Lo que sigue</span>
       <h2 data-r>Del hackathon <em class="g">al primer colegio.</em></h2>
-      <p data-r>Una ruta concreta para salir a producción: cuánto cuesta operar, cómo se prueba y un modelo donde el colegio paga solo cuando funciona.</p>
+      <p data-r>Una ruta concreta para salir a producción: dónde corre, cómo se prueba y un modelo donde el colegio paga solo cuando funciona.</p>
     </header>
     <div class="tres">
       <div class="v plan" data-r>
         <p class="et2">Operar</p>
-        <h3>Infraestructura base</h3>
-        <p class="gr">≈ $38 <small>al mes</small></p>
-        <p>En dólares, con precios públicos de lista. WhatsApp e IA se pagan según el uso.</p>
-        <table>
-          <tbody>
-            <tr><td>Supabase Pro<br><span>base de datos</span></td><td class="n">25,00</td></tr>
-            <tr><td>Railway Hobby<br><span>n8n y Gotenberg</span></td><td class="n">5,00</td></tr>
-            <tr><td>AWS EC2 t3.micro<br><span>API, bajo demanda</span></td><td class="n">≈ 7,60</td></tr>
-          </tbody>
-          <tfoot><tr><td>Base mensual</td><td class="n">≈ 37,60</td></tr></tfoot>
-        </table>
+        <h3>Infraestructura propia</h3>
+        <p class="gr">$0 <small>extra al mes</small></p>
+        <p>Todo corre en nuestros propios servidores, ya adquiridos. Pasar a producción no requiere gastar en infraestructura.</p>
+        <ul class="pts">
+          <li>Base de datos, automatizaciones y API autoalojadas</li>
+          <li>Los datos del colegio quedan en servidores propios</li>
+          <li>Sin dependencia de nubes de terceros</li>
+        </ul>
       </div>
       <div class="v plan" data-r>
         <p class="et2">Probar</p>
@@ -1268,7 +1265,7 @@ footer a{color:var(--suave)}
         <div><span>Si la acompañamos con una beca del 25%<b>USD 462,50</b></span><i style="background:#0E7C66;width:25%"></i></div>
       </div>
     </div>
-    <p class="letra c">Proyección para discutir: precios de lista de noviembre de 2026 (<a href="https://supabase.com/pricing" target="_blank" rel="noopener">Supabase</a>, <a href="https://docs.railway.com/pricing/plans" target="_blank" rel="noopener">Railway</a>, <a href="https://aws.amazon.com/ec2/pricing/on-demand/" target="_blank" rel="noopener">AWS</a>) y un modelo de precio por validar en el piloto. WhatsApp se cobra aparte, según el proveedor: 204 familias con cinco contactos son, como máximo, 1.020 mensajes al mes. Todavía no hay mediciones en un colegio real, y las becas las decide siempre una persona.</p>
+    <p class="letra c">Modelo de precio por validar en el piloto. Todavía no hay mediciones en un colegio real, y las becas las decide siempre una persona.</p>
 
     <h3 class="sub" data-r>Frente a lo que suele usar un colegio</h3>
     <details class="acord" open data-r>
@@ -1366,7 +1363,7 @@ supabase/colegio/05_cobranza_funciones.sql
 Supabase n8n_app · WaFloW · Claude y Gemini
 <span class="c"># reportes PDF: un contenedor de Gotenberg</span></pre></div>
     </div>
-    <p class="letra c">La guía completa, con credenciales y despliegue en AWS, está en el <a href="https://github.com/os-devsec/edutech26-t3-oreo#readme" target="_blank" rel="noopener">README del repositorio</a>.</p>
+    <p class="letra c">La guía completa está en el <a href="https://github.com/os-devsec/edutech26-t3-oreo#readme" target="_blank" rel="noopener">README del repositorio</a>.</p>
   </div>
 </section>
 
