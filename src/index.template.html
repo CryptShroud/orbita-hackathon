@@ -1,0 +1,991 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Órbita · Ninguna familia sale de órbita</title>
+<meta name="description" content="Órbita le muestra a un colegio pequeño quién debe, por qué y qué hacer hoy: cobranza por WhatsApp con tres salidas, un radar de familias explicable y reportes en un clic. Equipo 3 · Oreo, Hackathon EduTech 2026.">
+<meta name="theme-color" content="#0B1F24">
+<link rel="canonical" href="{{sitio}}/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_EC">
+<meta property="og:site_name" content="Órbita">
+<meta property="og:title" content="Órbita · Ninguna familia sale de órbita">
+<meta property="og:description" content="Cobranza escolar por WhatsApp con tres salidas, un radar de familias que se puede explicar y reportes en un clic. Hackathon EduTech 2026.">
+<meta property="og:url" content="{{sitio}}/">
+<meta property="og:image" content="{{sitio}}/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Órbita: ninguna familia sale de órbita. Panel del colegio con el libro de promesas.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Órbita · Ninguna familia sale de órbita">
+<meta name="twitter:description" content="Cobranza escolar por WhatsApp con tres salidas, un radar de familias que se puede explicar y reportes en un clic.">
+<meta name="twitter:image" content="{{sitio}}/assets/og.jpg">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preload" href="assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Órbita · página del hackathon.
+   Proporción de la marca: Espacio 45, Polvo 30, Órbita 15, Halo 6, Señal 4. La Señal marca una sola cosa por pantalla. */
+@font-face{font-family:"Sora";src:url(assets/fonts/sora.woff2) format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:"Inter";src:url(assets/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(assets/fonts/jetbrains-mono.woff2) format("woff2");font-weight:100 800;font-display:swap}
+:root{
+  --espacio:#0B1F24;--espacio-2:#11292F;--polvo:#EEF3EF;--papel:#F7FAF8;--blanco:#FFFFFF;
+  --orbita:#0E7C66;--orbita-osc:#0A5F4F;--senal:#C7F464;--halo:#4FD1C5;--atencion:#F2B33D;--alerta:#E8604C;
+  --display:"Sora",ui-sans-serif,system-ui,sans-serif;
+  --texto:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+}
+.oscuro{--bg:var(--espacio);--fg:#EEF3EF;--suave:#9FB6B0;--linea:rgba(238,243,239,.14);--acento:var(--senal);--tarjeta:var(--espacio-2)}
+.claro{--bg:var(--polvo);--fg:var(--espacio);--suave:#4B605C;--linea:#CFDAD5;--acento:var(--orbita);--tarjeta:#FFFFFF}
+.papel{--bg:var(--papel);--fg:var(--espacio);--suave:#4B605C;--linea:#D5DFDA;--acento:var(--orbita);--tarjeta:#FFFFFF}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--espacio);color:#EEF3EF;font-family:var(--texto);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg,video{max-width:100%;display:block}
+img{height:auto}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--display);font-weight:600;margin:0;letter-spacing:-.035em;line-height:1.06;text-wrap:balance}
+p{margin:0}
+code,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--acento,#C7F464);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
+.salto{position:absolute;left:-9999px}
+.salto:focus{left:16px;top:16px;z-index:100;background:var(--senal);color:var(--espacio);padding:10px 16px;border-radius:8px}
+section,footer{background:var(--bg);color:var(--fg)}
+section{padding-block:clamp(72px,9vw,128px)}
+
+/* ---------- navegación ---------- */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--espacio);border-bottom:1px solid rgba(238,243,239,.12)}
+.nav .wrap{display:flex;align-items:center;gap:22px;height:64px}
+.marca{display:flex;align-items:center;gap:9px;font-family:var(--display);font-weight:600;font-size:24px;letter-spacing:-.05em;text-decoration:none;flex:none;color:#EEF3EF}
+.marca svg{width:30px;height:30px}
+.nav ul{list-style:none;display:flex;gap:2px;margin:0;padding:0;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1}
+.nav ul::-webkit-scrollbar{display:none}
+.nav ul a{display:block;white-space:nowrap;text-decoration:none;color:#9FB6B0;font-size:14px;padding:8px 11px;border-radius:8px;transition:color .15s,background .15s}
+.nav ul a:hover{color:#EEF3EF;background:rgba(238,243,239,.07)}
+.nav .cod{flex:none;font-size:14px;font-weight:600;text-decoration:none;color:#EEF3EF;border:1px solid rgba(238,243,239,.28);border-radius:8px;padding:8px 14px;transition:border-color .15s}
+.nav .cod:hover{border-color:var(--senal)}
+@media (max-width:700px){.nav .cod{display:none}}
+
+/* ---------- piezas comunes ---------- */
+.etq{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--suave)}
+.cab{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 40px;margin-bottom:clamp(40px,5vw,64px)}
+.cab .etq{padding-top:12px;display:flex;gap:10px;align-items:baseline}
+.cab .etq::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acento);flex:none;transform:translateY(-1px)}
+.cab h2{font-size:clamp(32px,4.2vw,58px);letter-spacing:-.045em;max-width:20ch}
+.cab .lead{grid-column:2;font-size:clamp(17px,1.5vw,20px);color:var(--suave);max-width:62ch;margin-top:10px}
+.sangria{margin-left:240px}
+@media (max-width:900px){.cab{grid-template-columns:minmax(0,1fr)}.cab .lead{grid-column:1}.cab .etq{padding-top:0}.sangria{margin-left:0}}
+.btn{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:16px;text-decoration:none;padding:13px 20px;border-radius:10px;border:1px solid transparent;transition:transform .15s,background .15s,border-color .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-1{background:var(--senal);color:var(--espacio)}
+.btn-2{border-color:rgba(238,243,239,.3);color:#EEF3EF}
+.btn-2:hover{border-color:#EEF3EF}
+.btn svg{width:17px;height:17px;flex:none}
+.fig{margin:0}
+.fig figcaption{margin-top:12px;font-size:14.5px;color:var(--suave);max-width:70ch}
+.fig figcaption b{color:var(--fg);font-weight:600}
+.marco{display:block;border:1px solid var(--linea);border-radius:14px;overflow:hidden;background:#fff;text-decoration:none}
+.marco img{width:100%}
+.barra{display:flex;align-items:center;gap:7px;padding:10px 14px;background:var(--espacio);border-bottom:1px solid rgba(238,243,239,.1)}
+.barra i{width:9px;height:9px;border-radius:50%;background:#2B474D;display:block}
+.barra span{margin-left:10px;font-family:var(--mono);font-size:12px;color:#9FB6B0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nota{font-size:14.5px;color:var(--suave);border-left:2px solid var(--acento);padding:2px 0 2px 14px;max-width:72ch}
+.nota b{color:var(--fg);font-weight:600}
+code{font-size:.86em;background:color-mix(in srgb,var(--fg) 8%,transparent);padding:2px 6px;border-radius:5px}
+.tabla{border:1px solid var(--linea);border-radius:14px;background:var(--tarjeta);overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--suave);font-weight:500;padding:13px 18px;border-bottom:1px solid var(--linea);white-space:nowrap}
+td{padding:13px 18px;border-bottom:1px solid var(--linea);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td b{font-weight:600}
+.fuente{font-family:var(--mono);font-size:12px;color:var(--suave);margin-top:10px}
+.fuente a{color:inherit}
+
+/* ---------- portada ---------- */
+.portada{padding-block:clamp(48px,6vw,84px) 0;overflow-x:clip}
+.portada-g{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:32px;align-items:center}
+@media (max-width:980px){.portada-g{grid-template-columns:minmax(0,1fr)}}
+.portada h1{font-size:clamp(46px,6.6vw,100px);letter-spacing:-.05em;line-height:.97;margin-top:22px}
+.portada h1 em{font-style:normal;color:var(--senal)}
+.portada .lead{font-size:clamp(18px,1.7vw,21px);color:#B4C8C2;max-width:54ch;margin-top:26px}
+.portada .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.orb{width:100%;height:auto;overflow:visible}
+.orb-dia{font-family:var(--mono);font-size:19px;font-weight:500;fill:#EEF3EF}
+.orb-cap{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;fill:#9FB6B0}
+.orb-sat-fijo{display:none}
+.hechos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--linea);margin-top:clamp(40px,5vw,64px)}
+.hechos div{padding:22px 20px 22px 0;border-right:1px solid var(--linea);margin-right:20px}
+.hechos div:last-child{border-right:0;margin-right:0}
+.hechos b{display:block;font-family:var(--mono);font-weight:500;font-size:clamp(24px,2.6vw,34px);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.hechos span{font-size:14px;color:var(--suave)}
+@media (max-width:720px){.hechos{grid-template-columns:repeat(2,minmax(0,1fr))}.hechos div:nth-child(2){border-right:0;margin-right:0}.hechos div:nth-child(-n+2){border-bottom:1px solid var(--linea)}}
+.producto{margin:clamp(36px,5vw,60px) 0 0;position:relative;z-index:2;margin-bottom:calc(-1 * clamp(70px,11vw,170px))}
+.producto .marco{border-color:rgba(238,243,239,.2);box-shadow:0 30px 70px -40px rgba(0,0,0,.8)}
+.tras-producto{padding-top:calc(clamp(70px,11vw,170px) + clamp(40px,5vw,64px))}
+.tras-producto>.wrap>.fuente{margin:0 0 clamp(56px,7vw,96px)}
+
+/* ---------- problema ---------- */
+.dolores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--linea)}
+.dolor{padding:24px 28px 24px 0;border-bottom:1px solid var(--linea)}
+.dolor:nth-child(odd){border-right:1px solid var(--linea)}
+.dolor:nth-child(even){padding-left:28px}
+.dolor h3{font-size:21px;margin-bottom:6px}
+.dolor p{color:var(--suave);font-size:16px}
+@media (max-width:700px){.dolores{grid-template-columns:minmax(0,1fr)}.dolor,.dolor:nth-child(even){padding:22px 0;border-right:0}}
+.dos{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;margin-top:56px;align-items:start}
+@media (max-width:900px){.dos{grid-template-columns:minmax(0,1fr);gap:36px}}
+.cita{font-family:var(--display);font-weight:300;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.025em;line-height:1.28}
+.cita small{display:block;margin-top:14px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--suave);font-weight:400}
+.idea{margin-top:clamp(56px,7vw,96px);padding-top:clamp(40px,5vw,56px);border-top:1px solid var(--linea)}
+.idea p{font-family:var(--display);font-weight:600;font-size:clamp(30px,4.4vw,60px);letter-spacing:-.045em;line-height:1.04;max-width:22ch}
+.idea p em{font-style:normal;color:var(--orbita)}
+.idea ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px 28px;margin:26px 0 0;padding:0;font-family:var(--mono);font-size:15px;color:var(--suave)}
+
+/* ---------- un mes ---------- */
+.mes{display:grid;grid-template-columns:330px minmax(0,1fr);gap:64px;align-items:start}
+@media (max-width:980px){.mes{grid-template-columns:minmax(0,1fr);gap:40px}}
+.mes-lado{position:sticky;top:92px}
+@media (max-width:980px){.mes-lado{position:static}}
+.familia{border:1px solid var(--linea);border-radius:14px;padding:20px;background:var(--tarjeta)}
+.familia h3{font-size:22px}
+.familia dl{margin:14px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14.5px}
+.familia dt{color:var(--suave)}
+.familia dd{margin:0;text-align:right;font-family:var(--mono);font-size:13.5px}
+.cal-t{display:flex;justify-content:space-between;align-items:baseline;margin:26px 0 12px}
+.cal-t b{font-family:var(--display);font-size:18px;font-weight:600}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.cal-h{font-family:var(--mono);font-size:11px;color:var(--suave);text-align:center;padding-bottom:4px}
+.cal-d{aspect-ratio:1;display:grid;place-items:center;border-radius:9px;font-family:var(--mono);font-size:13px;color:#7F9891;text-decoration:none;border:1.5px solid transparent}
+.cal-d b{font-weight:400}
+a.cal-d{color:#EEF3EF;transition:transform .15s}
+a.cal-d:hover{transform:scale(1.08)}
+a.cal-d b{font-weight:500}
+.c-senal{border-color:var(--senal)}.c-atencion{border-color:var(--atencion)}.c-alerta{border-color:var(--alerta)}.c-halo{border-color:var(--halo)}
+.c-pago{background:rgba(14,124,102,.5)}.c-nota{border-color:rgba(238,243,239,.3);border-style:dashed}
+.leyenda{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:7px;font-size:13.5px;color:var(--suave)}
+.leyenda li{display:flex;gap:10px;align-items:center}
+.leyenda i{width:12px;height:12px;border-radius:4px;border:1.5px solid var(--c);flex:none;display:block}
+.dias{border-left:1px solid var(--linea);padding-left:clamp(20px,3vw,40px);display:grid;gap:clamp(40px,5vw,60px)}
+.dia{position:relative;scroll-margin-top:92px}
+.dia::before{content:"";position:absolute;left:calc(-1 * clamp(20px,3vw,40px) - 6.5px);top:12px;width:12px;height:12px;border-radius:50%;background:var(--espacio);border:2.5px solid var(--c,#9FB6B0)}
+.dia-f{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.dia-f b{font-family:var(--display);font-weight:600;font-size:clamp(34px,4vw,48px);letter-spacing:-.04em;line-height:1;color:var(--c,#EEF3EF)}
+.dia-f span{font-family:var(--mono);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--suave)}
+.dia h3{font-size:clamp(22px,2.2vw,28px);margin:10px 0 16px}
+.dia>p{color:#C3D3CE;max-width:60ch}
+.chat{display:grid;gap:10px;max-width:620px}
+.wa{background:#fff;color:var(--espacio);border-radius:4px 16px 16px 16px;padding:13px 16px;font-size:15.5px;line-height:1.5;justify-self:start;max-width:94%}
+.wa p+p{margin-top:10px}
+.wa.fam{background:#D9F7C6;border-radius:16px 4px 16px 16px;justify-self:end;font-weight:600}
+.wa .op{display:block}
+.wa details{margin-top:8px}
+.wa summary{cursor:pointer;color:var(--orbita-osc);font-weight:600;font-size:14px}
+.wa details p{margin-top:8px}
+.quien{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--suave)}
+.quien.d{justify-self:end}
+.sis{font-family:var(--mono);font-size:13px;line-height:1.7;color:var(--suave);border-left:2px solid var(--c,var(--senal));padding-left:14px;margin-top:16px;max-width:66ch}
+.sis b{color:#EEF3EF;font-weight:500}
+.cierre-mes{margin-top:clamp(48px,6vw,72px);padding-top:28px;border-top:1px solid var(--linea);font-family:var(--display);font-weight:300;font-size:clamp(21px,2.3vw,28px);letter-spacing:-.02em;line-height:1.3;max-width:34ch}
+
+/* ---------- panel ---------- */
+.vista{padding-block:clamp(36px,5vw,60px);border-top:1px solid var(--linea)}
+.vista:first-of-type{border-top:0;padding-top:0}
+.vista-t{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px 56px;align-items:start;margin-bottom:28px}
+.vista h3{font-size:clamp(26px,2.8vw,36px);margin-bottom:10px}
+.vista p{color:var(--suave);font-size:16.5px;max-width:52ch}
+.vista ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15.5px;align-self:end}
+.vista li{padding-left:18px;position:relative}
+.vista li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--orbita)}
+.vista .par{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px;align-items:start}
+.vista .una{max-width:940px}
+.moviles{display:grid;grid-template-columns:repeat(2,minmax(0,230px));gap:18px}
+.moviles .marco{border-radius:26px;border-width:5px;border-color:var(--espacio)}
+@media (max-width:900px){.vista-t{grid-template-columns:minmax(0,1fr)}.vista .par{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- radar ---------- */
+.radar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+@media (max-width:900px){.radar{grid-template-columns:minmax(0,1fr)}}
+.codigo{background:var(--espacio);color:#D5E4DF;border-radius:14px;padding:22px 24px;font-family:var(--mono);font-size:14px;line-height:1.9;overflow-x:auto;white-space:pre;margin:0}
+.codigo .c{color:#7E9A93}.codigo .h{color:var(--senal)}
+.caso{border:1px solid var(--linea);border-radius:14px;background:var(--tarjeta);padding:26px}
+.caso-c{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.caso-c b{font-family:var(--display);font-size:72px;font-weight:600;letter-spacing:-.05em;line-height:.9}
+.caso-c b small{font-size:20px;font-weight:400;color:var(--suave);letter-spacing:0}
+.nivel{font-family:var(--display);font-weight:600;font-size:16px;padding:7px 14px;border-radius:999px;background:var(--atencion);color:var(--espacio)}
+.escala{display:flex;height:10px;border-radius:999px;overflow:hidden;margin-top:20px;position:relative}
+.escala div{height:100%}
+.escala-m{position:relative;height:20px;font-family:var(--mono);font-size:11.5px;color:var(--suave);margin-top:6px}
+.escala-m span{position:absolute;transform:translateX(-50%)}
+.escala-m span:first-child{transform:none}.escala-m span:last-child{transform:none;right:0}
+.aguja{position:absolute;left:50.05%;top:-5px;width:3px;height:20px;background:var(--espacio);border-radius:2px}
+.fac{display:grid;gap:18px;margin-top:26px}
+.fac-f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;font-size:15px}
+.fac-f b{font-weight:600}
+.fac-f em{font-style:normal;font-family:var(--mono);font-size:13.5px}
+.fac-f .pista{grid-column:1/-1;height:8px;border-radius:999px;background:var(--polvo);overflow:hidden}
+.fac-f .pista i{display:block;height:100%;border-radius:999px}
+.fac-f p{grid-column:1/-1;color:var(--suave);font-size:14.5px}
+.reparto{margin-top:40px}
+.reparto .tira{display:flex;height:30px;border-radius:8px;overflow:hidden;border:1px solid var(--linea)}
+.reparto .tira div{height:100%}
+.reparto ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px 28px;margin:14px 0 0;padding:0;font-size:15px}
+.reparto li{display:flex;align-items:center;gap:8px}
+.reparto li i{width:10px;height:10px;border-radius:3px;display:block}
+.reparto li b{font-family:var(--mono);font-weight:500}
+
+/* ---------- reportes ---------- */
+.hojas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+@media (max-width:820px){.hojas{grid-template-columns:minmax(0,1fr);max-width:460px}}
+.hojas .marco{border-radius:6px;box-shadow:0 18px 36px -26px rgba(11,31,36,.5)}
+.detalles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:44px;border-top:1px solid var(--linea)}
+.detalles div{padding:18px 0;border-bottom:1px solid var(--linea);font-size:15.5px}
+.detalles b{display:block;font-family:var(--display);font-weight:600;font-size:17px;margin-bottom:2px}
+.detalles span{color:var(--suave)}
+@media (max-width:760px){.detalles{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- video ---------- */
+.video{border:1px solid var(--linea);border-radius:16px;overflow:hidden;background:#000}
+.video video{width:100%;height:auto;aspect-ratio:16/9}
+
+/* ---------- cómo está hecho ---------- */
+.cifras{display:flex;flex-wrap:wrap;gap:10px 36px;font-family:var(--mono);font-size:15px;margin-bottom:36px}
+.cifras b{font-weight:500;font-size:22px;letter-spacing:-.02em;margin-right:6px}
+.cifras span{color:var(--suave)}
+.diagrama{border:1px solid var(--linea);border-radius:14px;background:var(--tarjeta);padding:20px;overflow-x:auto}
+.diagrama svg{min-width:880px;width:100%;height:auto}
+.wf-n{font-family:var(--texto);font-size:11.5px;font-weight:600}
+.wf-t{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase}
+.sub{font-family:var(--display);font-size:clamp(22px,2.3vw,28px);font-weight:600;letter-spacing:-.03em;margin:clamp(48px,6vw,72px) 0 18px}
+.pila{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--linea);margin-top:8px}
+.pila div{padding:16px 16px 16px 0;border-bottom:1px solid var(--linea);font-size:15px}
+.pila b{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--suave);font-weight:500;margin-bottom:3px}
+@media (max-width:820px){.pila{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mod{font-family:var(--mono);font-size:10.5px;padding:2px 8px;border-radius:999px;margin-left:6px;white-space:nowrap;vertical-align:1px}
+.mod.p{background:var(--orbita);color:#fff}.mod.r{background:var(--espacio);color:var(--senal)}.mod.f{background:var(--senal);color:var(--espacio)}
+.m{font-family:var(--mono);font-size:11px;font-weight:600;padding:3px 7px;border-radius:5px}
+.m.get{background:#D9F0E8;color:#0A5C4B}.m.post{background:#FCEFD3;color:#7A520A}.m.patch{background:#E3E7FB;color:#3D4A8F}
+
+/* ---------- después del hackathon ---------- */
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+@media (max-width:980px){.tres{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.bloque .grande small{display:block;margin-top:6px}}
+.bloque{border:1px solid var(--linea);border-radius:14px;background:var(--tarjeta);padding:26px;min-width:0}
+.bloque h3{font-size:23px;margin-bottom:6px}
+.bloque>p{color:var(--suave);font-size:15.5px}
+.bloque table{font-size:14.5px;margin-top:16px}
+.bloque td,.bloque th{padding:10px 0;border-color:var(--linea)}
+.bloque td:first-child{padding-right:12px}
+.bloque tfoot td{font-weight:600;border-top:1.5px solid var(--fg);border-bottom:0}
+.pasos{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:14px;counter-reset:p}
+.pasos li{display:grid;grid-template-columns:30px 1fr;gap:12px;font-size:15px;counter-increment:p}
+.pasos li::before{content:counter(p);font-family:var(--mono);font-size:12px;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--orbita);color:var(--orbita);display:grid;place-items:center}
+.pasos b{display:block;font-weight:600}
+.pasos span{color:var(--suave)}
+.bloque .grande{font-family:var(--display);font-size:44px;font-weight:600;letter-spacing:-.04em;line-height:1;margin:18px 0 6px;color:var(--fg)}
+.bloque .grande small{font-size:16px;font-weight:400;color:var(--suave);letter-spacing:0}
+.si{color:var(--orbita);font-weight:700}.no{color:#9AA9A5}.med{color:#9A6B10}
+.ruta{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--fg)}
+.ruta li{padding:18px 20px 0 0;font-size:15px;position:relative}
+.ruta li::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2.5px solid var(--fg)}
+.ruta b{display:block;font-family:var(--display);font-weight:600;font-size:18px;margin-bottom:4px}
+.ruta span{color:var(--suave)}
+@media (max-width:820px){.ruta{grid-template-columns:minmax(0,1fr);border-top:0;border-left:2px solid var(--fg);gap:22px}.ruta li{padding:0 0 0 22px}.ruta li::before{top:4px;left:-7px}}
+
+/* ---------- IA y estado ---------- */
+.sino{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
+@media (max-width:820px){.sino{grid-template-columns:minmax(0,1fr);gap:32px}}
+.sino h3{font-size:22px;padding-bottom:14px;border-bottom:1px solid var(--linea)}
+.sino ul{list-style:none;margin:0;padding:0}
+.sino li{padding:14px 0 14px 30px;border-bottom:1px solid var(--linea);position:relative;font-size:16px;color:#C3D3CE}
+.sino li::before{position:absolute;left:0;top:14px;font-weight:700}
+.sino .y li::before{content:"✓";color:var(--senal)}
+.sino .x li::before{content:"✕";color:var(--alerta)}
+.est{font-family:var(--mono);font-size:11.5px;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.est.ok{background:#D9F0E8;color:#0A5C4B}.est.pend{background:#FCEFD3;color:#7A520A}
+
+/* ---------- equipo ---------- */
+.equipo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--linea)}
+.persona{padding:26px 20px 26px 0;border-bottom:1px solid var(--linea)}
+.persona b{font-family:var(--display);font-weight:600;font-size:clamp(20px,2.1vw,26px);letter-spacing:-.03em;display:block;line-height:1.1}
+@media (max-width:820px){.equipo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- correrlo ---------- */
+.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.terms>*{min-width:0}
+@media (max-width:860px){.terms{grid-template-columns:minmax(0,1fr)}}
+.term{border-radius:14px;background:#06161A;border:1px solid var(--linea);overflow:hidden}
+.term-b{padding:10px 16px;border-bottom:1px solid var(--linea);font-family:var(--mono);font-size:12px;color:var(--suave)}
+.term pre{margin:0;padding:16px 18px;font-family:var(--mono);font-size:13px;line-height:1.85;color:#D5E4DF;overflow-x:auto}
+.term .c{color:#6F8A84}.term .p{color:var(--senal)}
+
+/* ---------- pie ---------- */
+footer{padding-block:clamp(64px,8vw,104px) 40px;border-top:1px solid rgba(238,243,239,.12)}
+.pie-l{font-family:var(--display);font-weight:600;font-size:clamp(38px,6.4vw,92px);letter-spacing:-.05em;line-height:.98}
+.pie-l em{font-style:normal;color:var(--senal)}
+.pie-e{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.pie-n{margin-top:56px;padding-top:20px;border-top:1px solid var(--linea);display:grid;gap:8px;font-size:13.5px;color:var(--suave);max-width:86ch}
+.pie-n a{color:#EEF3EF}
+
+/* ---------- movimiento ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .portada h1{animation:subir .9s cubic-bezier(.16,1,.3,1) both}
+  .portada .lead,.portada .ctas{animation:subir .9s cubic-bezier(.16,1,.3,1) .08s both}
+  .producto{animation:subir 1.1s cubic-bezier(.16,1,.3,1) .16s both}
+  @keyframes subir{from{transform:translateY(22px);opacity:.01}to{transform:none;opacity:1}}
+  .orb-marca{animation:paso 30s linear infinite;animation-delay:var(--d)}
+  @keyframes paso{0%,2.5%{fill:var(--c);stroke-width:7}8%,100%{fill:#0B1F24;stroke-width:2.4}}
+  @supports (animation-timeline:view()){
+    .ap{animation:aparecer linear both;animation-timeline:view();animation-range:entry 0% cover 20%}
+    @keyframes aparecer{from{transform:translateY(26px)}to{transform:none}}
+  }
+  .marco img{transition:transform .5s cubic-bezier(.16,1,.3,1)}
+  a.marco:hover img{transform:scale(1.012)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.orb-sat{display:none}.orb-sat-fijo{display:block}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="iso" viewBox="0 0 64 64">
+    <ellipse cx="32" cy="32" rx="29" ry="11.5" transform="rotate(-28 32 32)" fill="none" stroke="#EEF3EF" stroke-width="3.4"/>
+    <circle cx="32" cy="32" r="11" fill="#EEF3EF" stroke="#0B1F24" stroke-width="3.4" paint-order="stroke"/>
+    <path d="M57.6 18.4 A29 11.5 -28 0 1 6.4 45.6" fill="none" stroke="#0B1F24" stroke-width="8"/>
+    <path d="M57.6 18.4 A29 11.5 -28 0 1 6.4 45.6" fill="none" stroke="#EEF3EF" stroke-width="3.4" stroke-linecap="round"/>
+    <circle cx="44.3" cy="15.5" r="5.4" fill="#C7F464" stroke="#0B1F24" stroke-width="2.6" paint-order="stroke"/>
+  </symbol>
+</defs></svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="Órbita, inicio"><svg aria-hidden="true"><use href="#iso"/></svg>órbita</a>
+    <ul>
+      <li><a href="#problema">Problema</a></li>
+      <li><a href="#mes">Un mes</a></li>
+      <li><a href="#panel">Panel</a></li>
+      <li><a href="#radar">Radar</a></li>
+      <li><a href="#reportes">Reportes</a></li>
+      <li><a href="#video">Video</a></li>
+      <li><a href="#hecho">Cómo está hecho</a></li>
+      <li><a href="#despues">Costos y piloto</a></li>
+      <li><a href="#ia">IA</a></li>
+      <li><a href="#equipo">Equipo</a></li>
+    </ul>
+    <a class="cod" href="https://github.com/os-devsec/edutech26-t3-oreo" target="_blank" rel="noopener">Código ↗</a>
+  </div>
+</header>
+
+<main id="contenido">
+
+<!-- ============================== PORTADA ============================== -->
+<section class="portada oscuro" id="inicio">
+  <div class="wrap">
+    <div class="portada-g">
+      <div>
+        <p class="etq">Hackathon EduTech 2026 · Equipo 3 · Oreo</p>
+        <h1>Ninguna familia sale de <em>órbita.</em></h1>
+        <p class="lead">Órbita le muestra a un colegio pequeño quién debe, por qué y qué hacer hoy. Cobra por WhatsApp con tres salidas en lugar de amenazas, y avisa a tiempo qué familia necesita una conversación.</p>
+        <div class="ctas">
+          <a class="btn btn-1" href="#mes">Ver un mes con una familia</a>
+          <a class="btn btn-2" href="#video"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Video de 38 s</a>
+        </div>
+      </div>
+      {{orbita_hero}}
+    </div>
+    <div class="hechos">
+      <div><b>204</b><span>familias en el colegio</span></div>
+      <div><b>2.400</b><span>pensiones en el año lectivo</span></div>
+      <div><b>74</b><span>pensiones vencidas al corte</span></div>
+      <div><b>USD 12.108</b><span>en mora</span></div>
+    </div>
+    <figure class="fig producto">
+      <a class="marco" href="assets/img/app-promesas-1920.webp" target="_blank" rel="noopener">
+        <div class="barra"><i></i><i></i><i></i><span>órbita · panel del colegio · modo demostración</span></div>
+        [[img app-promesas | 1920,960 | (max-width: 1240px) 96vw, 1156px | Panel de Órbita: saldo por cobrar de 5.069 dólares, 37 promesas pendientes, 43 cumplidas, 70 incumplidas y 5 casos escalados | eager]]
+      </a>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================== PROBLEMA ============================== -->
+<section class="claro tras-producto" id="problema">
+  <div class="wrap">
+    <p class="fuente">Arriba: el panel del colegio con el dataset sintético del hackathon. Familias y pensiones son del dataset; los acuerdos de pago son de ejemplo.</p>
+    <div class="cab">
+      <p class="etq">El problema</p>
+      <h2>Cobrar pensiones sigue siendo trabajo manual. Y la alerta llega tarde.</h2>
+      <p class="lead">En los colegios pequeños y medianos de la Sierra ecuatoriana, el estado de pago vive en hojas de cálculo, la cobranza se hace llamada por llamada y nadie cruza las señales a tiempo.</p>
+    </div>
+    <div class="sangria">
+      <div class="dolores">
+        <div class="dolor"><h3>Seguimiento a ciegas</h3><p>Saber quién debe, cuánto y desde cuándo exige revisar la hoja familia por familia.</p></div>
+        <div class="dolor"><h3>Cobranza uno a uno</h3><p>Secretaría llama o escribe a cada representante y anota promesas en papel, sin una forma fácil de saber si se cumplieron.</p></div>
+        <div class="dolor"><h3>Reportes que toman horas</h3><p>Cuando dirección pide un resumen, alguien junta pagos, faltas y notas a mano.</p></div>
+        <div class="dolor"><h3>Señales que nadie cruza</h3><p>La familia que se atrasa suele ser la misma cuyo hijo empezó a faltar o a bajar notas. Esas señales viven en sistemas distintos.</p></div>
+      </div>
+      <div class="dos">
+        <div>
+          <div class="tabla"><table>
+            <thead><tr><th>En el dataset del hackathon</th><th class="n">Dato</th></tr></thead>
+            <tbody>
+              <tr><td>Estudiantes y familias</td><td class="n">240 · 204</td></tr>
+              <tr><td>Pensiones del año lectivo 2025-2026</td><td class="n">2.400</td></tr>
+              <tr><td>Pensiones vencidas al corte</td><td class="n">74</td></tr>
+              <tr><td><b>Monto en mora</b></td><td class="n"><b>USD 12.108</b></td></tr>
+              <tr><td><b>Familias en mora</b></td><td class="n"><b>56 de 204 (27%)</b></td></tr>
+              <tr><td>Pagos después del día 10</td><td class="n">83 de 1.126 (7,4%)</td></tr>
+            </tbody>
+          </table></div>
+          <p class="fuente">Fuente: <code>data/pensiones.csv</code> y <code>data/estudiantes.csv</code>. Datos sintéticos de la organización, licencia CC0.</p>
+        </div>
+        <p class="cita">"Quiero saber en todo momento quién debe y por qué, que los recordatorios y acuerdos de pago ocurran solos, y tener el reporte listo cuando me lo piden."<small>Lo que necesita administración y cobranza</small></p>
+      </div>
+      <div class="idea">
+        <p>El colegio no tiene un problema de cobranza. Tiene un problema de <em>decisiones.</em></p>
+        <ul><li>¿A quién contactar?</li><li>¿Cómo?</li><li>¿Cuándo?</li><li>¿Con qué salida?</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== UN MES ============================== -->
+<section class="oscuro" id="mes">
+  <div class="wrap">
+    <div class="cab">
+      <p class="etq">Un mes con una familia</p>
+      <h2>Noviembre con la familia Benítez.</h2>
+      <p class="lead">Un recorrido armado con los datos del dataset, las reglas del flujo y los textos de los mensajes tal como están en el código. Lo único supuesto es lo que responde la familia.</p>
+    </div>
+    <div class="mes">
+      <aside class="mes-lado">
+        <div class="familia">
+          <p class="etq">Familia REP-102</p>
+          <h3 style="margin-top:8px">Silvia Benítez</h3>
+          <dl>
+            <dt>Renata · 10mo EGB B</dt><dd>USD 138,75</dd>
+            <dt>Sofía · 10mo EGB B</dt><dd>USD 185,00</dd>
+            <dt>Vencimiento</dt><dd>día 10</dd>
+          </dl>
+        </div>
+        <div class="cal-t"><b>Noviembre de 2025</b><span class="etq">5 contactos</span></div>
+        {{cal_nov}}
+        <ul class="leyenda">
+          <li><i style="--c:#0E7C66;background:rgba(14,124,102,.5)"></i>Pago registrado</li>
+          <li><i style="--c:#C7F464"></i>Recordatorio y vencimiento</li>
+          <li><i style="--c:#F2B33D"></i>Vence el compromiso</li>
+          <li><i style="--c:#E8604C"></i>Recordatorio de saldo</li>
+          <li><i style="--c:#4FD1C5"></i>Pasa a una persona</li>
+        </ul>
+      </aside>
+
+      <div>
+        <div class="dias">
+          <article class="dia" id="d2" style="--c:#0E7C66">
+            <p class="dia-f"><b>2</b><span>domingo · dato del dataset</span></p>
+            <h3>La familia paga la pensión de Sofía</h3>
+            <p>USD 185,00, ocho días antes del vencimiento. Queda pendiente la de Renata, que tiene beca del 25%: USD 138,75.</p>
+          </article>
+
+          <article class="dia" id="d5" style="--c:#C7F464">
+            <p class="dia-f"><b>5</b><span>miércoles · 08:00 · automático</span></p>
+            <h3>Recordatorio</h3>
+            <div class="chat">
+              <span class="quien">El colegio, por WhatsApp</span>
+              <div class="wa">Hola Silvia Benítez 👋 Te recordamos que la pensión de noviembre de Renata Benítez Iturralde, por $138.75, vence este 10 de noviembre. Si ya pagaste, ignora este mensaje. ¡Gracias!</div>
+            </div>
+            <p class="sis">n8n ejecuta <b>cobranza_del_dia('2025-11-05')</b> y registra el envío en <b>notificacion</b> con la plantilla <b>recordatorio_5</b>.</p>
+          </article>
+
+          <article class="dia" id="d10" style="--c:#C7F464">
+            <p class="dia-f"><b>10</b><span>lunes · 08:00 · automático</span></p>
+            <h3>Vence la pensión y llegan tres salidas</h3>
+            <div class="chat">
+              <span class="quien">El colegio</span>
+              <div class="wa">
+                <p>Hola, Silvia Benítez. Te contactamos de parte de la Unidad Educativa Colegio 360. Según nuestros registros, tienes un saldo pendiente de USD 138,75 por pensión de noviembre de 2025, con vencimiento el 10 de noviembre de 2025.</p>
+                <p>Puedes elegir cómo gestionarlo:<span class="op">1. Pagar hoy</span><span class="op">2. Solicitar un aplazamiento de 5 días</span><span class="op">3. Solicitar un convenio de pago en 2 cuotas</span></p>
+                <details><summary>Ver el resto del mensaje</summary>
+                  <p>Te mostraremos las fechas, montos y condiciones antes de confirmar cualquier aplazamiento o convenio. Elegir una opción no autoriza ningún débito automático; para procesar un pago te solicitaremos confirmación expresa.</p>
+                  <p>Si no reconoces este saldo o necesitas revisar el detalle, responde REVISAR. Para dejar de recibir mensajes por este canal, responde SALIR.</p>
+                </details>
+              </div>
+              <span class="quien d">La familia · supuesto</span>
+              <div class="wa fam">2</div>
+              <span class="quien">El colegio</span>
+              <div class="wa">
+                <p>Claro, Silvia Benítez. Puedes solicitar el aplazamiento por 5 días del pago de USD 138,75, correspondiente a pensión de noviembre de 2025.</p>
+                <p>Si se aprueba, la nueva fecha de pago será el 15 de noviembre de 2025. El aplazamiento no modifica el saldo y no genera cargos adicionales.</p>
+                <p>Para continuar, responde “CONFIRMO APLAZAMIENTO”. Tu respuesta se registrará como aceptación de estas condiciones. Esto no autoriza ningún débito automático; cualquier pago o débito requerirá una autorización aparte.</p>
+                <p>Si no deseas continuar, responde “CANCELAR”.</p>
+              </div>
+              <span class="quien d">La familia · supuesto</span>
+              <div class="wa fam">CONFIRMO APLAZAMIENTO</div>
+              <span class="quien">El colegio</span>
+              <div class="wa">✅ Prórroga registrada, Silvia Benítez: tienes hasta el 15 de noviembre para pagar $138.75 (pensión de noviembre).</div>
+            </div>
+            <p class="sis">Nada se registra hasta el «CONFIRMO». Entonces <b>cobranza_registrar_opcion</b> crea una fila en <b>promesa_pago</b> (USD 138,75 para el 15 de noviembre) y otra en <b>auditoria</b> con la regla <b>prorroga_5_dias</b>. El acuerdo aparece en el libro de promesas del panel.</p>
+          </article>
+
+          <article class="dia" id="d15" style="--c:#F2B33D">
+            <p class="dia-f"><b>15</b><span>sábado · 08:00 · automático</span></p>
+            <h3>Vence el compromiso</h3>
+            <div class="chat">
+              <span class="quien">El colegio</span>
+              <div class="wa">Hola Silvia Benítez, hoy vence tu compromiso de pago de $138.75 por la pensión de noviembre. Si ya pagaste, ¡gracias! Si necesitas ayuda, escríbenos.</div>
+            </div>
+            <p class="sis">A las 17:00, la segunda rama del workflow 07 vuelve a avisar si la promesa sigue pendiente.</p>
+          </article>
+
+          <article class="dia" id="d16" style="--c:#9FB6B0">
+            <p class="dia-f"><b>16</b><span>domingo · sin mensajes</span></p>
+            <h3>La promesa queda como incumplida</h3>
+            <p>Cada día, antes de enviar nada, <code>cobranza_del_dia</code> revisa las promesas vencidas y las marca cumplidas o incumplidas. En el dataset, esta pensión sigue sin pagarse. Con dos promesas incumplidas, el caso pasaría de inmediato a una persona.</p>
+          </article>
+
+          <article class="dia" id="d20" style="--c:#E8604C">
+            <p class="dia-f"><b>20</b><span>jueves · 08:00 · automático</span></p>
+            <h3>Recordatorio de saldo</h3>
+            <div class="chat">
+              <span class="quien">El colegio</span>
+              <div class="wa">Hola Silvia Benítez, aún tienes pendiente $138.75 de la pensión de noviembre de Renata Benítez Iturralde. Por favor, realiza tu pago para mantener todo al día.</div>
+            </div>
+          </article>
+
+          <article class="dia" id="d25" style="--c:#4FD1C5">
+            <p class="dia-f"><b>25</b><span>martes · 08:00 · pasa a una persona</span></p>
+            <h3>Aviso final: secretaría toma el caso</h3>
+            <div class="chat">
+              <span class="quien">El colegio</span>
+              <div class="wa">Hola Silvia Benítez, este es el último aviso: la pensión de noviembre de Renata Benítez Iturralde ($138.75) sigue pendiente. Una persona de la secretaría se comunicará contigo para ayudarte a encontrar una solución.</div>
+            </div>
+            <p class="sis">La conversación queda <b>escalada</b> y el caso pasa a <b>en_gestion</b>. Secretaría lo ve en el panel con todo el historial: mensajes, promesa, puntaje del radar y, con un clic, el informe de la familia.</p>
+          </article>
+        </div>
+        <p class="cierre-mes">Cinco contactos, un acuerdo registrado y un caso que llega a una persona con su historia completa.</p>
+        <p class="fuente" style="margin-top:22px">Qué es real aquí: montos, fechas de pago y nombres de estudiantes son del dataset sintético; los textos están en <code>supabase/colegio/05</code>, <code>08</code> y <code>16</code>. El dataset no trae nombres de representantes: «Silvia Benítez» es de ejemplo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== PANEL ============================== -->
+<section class="claro" id="panel">
+  <div class="wrap">
+    <div class="cab">
+      <p class="etq">El panel</p>
+      <h2>Lo que ve secretaría.</h2>
+      <p class="lead">Tres pestañas: el libro de promesas, el radar de permanencia y un asistente de datos. Las capturas son del panel del repositorio corriendo en modo demostración, con 150 acuerdos de ejemplo.</p>
+    </div>
+
+    <div class="vista">
+      <div class="vista-t">
+        <div><h3>Libro de promesas</h3><p>Cada acuerdo con su familia, estudiante, pensión, fecha de compromiso, abono y saldo.</p></div>
+        <ul>
+          <li>Filtros por estado, familia, fechas y "solo vencidas".</li>
+          <li>Registrar un abono o corregir un acuerdo.</li>
+          <li>Cada cambio deja una fila en auditoría.</li>
+        </ul>
+      </div>
+      <div class="par">
+        <figure class="fig ap"><a class="marco" href="assets/img/app-promesas-tabla-1920.webp" target="_blank" rel="noopener">[[img app-promesas-tabla | 1920,960 | (max-width: 900px) 94vw, 760px | Tabla del libro de promesas con representante, estudiante, pensión, compromiso, estado, abono y saldo]]</a><figcaption><b>El libro.</b> Verde: cumplida. Rojo: incumplida. A la derecha, el saldo de cada acuerdo.</figcaption></figure>
+        <figure class="fig ap"><a class="marco" href="assets/img/app-editar-promesa-1920.webp" target="_blank" rel="noopener">[[img app-editar-promesa | 1920,960 | (max-width: 900px) 94vw, 380px | Diálogo para editar una promesa: monto, fecha de compromiso, estado y abono]]</a><figcaption><b>Editar un acuerdo.</b> Monto, fecha, estado y abono.</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="vista">
+      <div class="vista-t">
+        <div><h3>Radar de permanencia</h3><p>204 familias ordenadas por puntaje, con su señal principal, sus promesas y el estado del seguimiento.</p></div>
+        <ul>
+          <li>Niveles: prioritaria, seguimiento y estable.</li>
+          <li>La ficha de cada familia explica el número.</li>
+          <li>Del caso a sus promesas con un clic.</li>
+        </ul>
+      </div>
+      <div class="par">
+        <figure class="fig ap"><a class="marco" href="assets/img/app-radar-lista-1920.webp" target="_blank" rel="noopener">[[img app-radar-lista | 1920,960 | (max-width: 900px) 94vw, 760px | Radar de permanencia: lista de familias con puntaje, nivel, promesas y seguimiento]]</a><figcaption><b>La lista.</b> Tres familias en seguimiento encabezan el radar del dataset.</figcaption></figure>
+        <figure class="fig ap"><a class="marco" href="assets/img/app-radar-ficha-1180.webp" target="_blank" rel="noopener">[[img app-radar-ficha | 1180,590 | (max-width: 900px) 94vw, 380px | Ficha de la familia REP-102: puntaje 50 de 100, nivel seguimiento, con el desglose de pensiones, asistencia y calificaciones]]</a><figcaption><b>La ficha.</b> El puntaje y las tres señales que lo explican.</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="vista">
+      <div class="vista-t">
+        <div><h3>Asistente de datos</h3><p>Preguntas sobre la cartera en lenguaje natural.</p></div>
+        <ul>
+          <li>En el repositorio se conecta a n8n (workflow 11).</li>
+          <li>Puede registrar un acuerdo o un pago después de confirmar.</li>
+          <li>Aquí responde con las cifras de la demostración.</li>
+        </ul>
+      </div>
+      <figure class="fig una ap"><a class="marco" href="assets/img/app-asistente-1920.webp" target="_blank" rel="noopener">[[img app-asistente | 1920,960 | (max-width: 900px) 94vw, 940px | Asistente de datos respondiendo cuántas familias hay por nivel y cuántas pensiones están vencidas]]</a></figure>
+    </div>
+
+    <div class="vista">
+      <div class="vista-t">
+        <div><h3>También en el celular</h3><p>El panel se acomoda a pantallas pequeñas: las tablas pasan a tarjetas.</p></div>
+      </div>
+      <div class="moviles">
+        <figure class="fig ap"><span class="marco">[[img app-movil | 780,390 | 230px | El libro de promesas en un celular]]</span></figure>
+        <figure class="fig ap"><span class="marco">[[img app-movil-radar | 780,390 | 230px | El radar de permanencia en un celular]]</span></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== RADAR ============================== -->
+<section class="papel" id="radar">
+  <div class="wrap">
+    <div class="cab">
+      <p class="etq">El radar</p>
+      <h2>Un puntaje que se puede explicar.</h2>
+      <p class="lead">Lo calcula una consulta SQL versionada, no la IA. Cada factor se mide por estudiante y se toma el peor valor entre hermanos, para no subir el puntaje de una familia solo por tener más hijos.</p>
+    </div>
+    <div class="radar">
+      <div>
+<pre class="codigo"><span class="c">-- src/docs/radar-permanencia.md</span>
+<span class="h">pensiones</span>  = min(50, meses_en_mora × 10
+                    + pagos_tardíos_90_días × 2)
+<span class="h">asistencia</span> = min(30, max(0, aumento_de_faltas × 1,5))
+<span class="h">notas</span>      = min(20, max(0, caída_de_promedio × 4))
+
+<span class="h">puntaje</span>    = min(100, pensiones + asistencia + notas)
+<span class="h">nivel</span>      = alto ≥ 60 · medio ≥ 30 · bajo</pre>
+        <div class="reparto">
+          <p class="etq" style="margin-bottom:12px">Con esta regla, el dataset queda así</p>
+          <div class="tira" role="img" aria-label="201 familias estables, 3 en seguimiento, ninguna prioritaria">
+            <div style="flex:201;background:#0E7C66"></div><div style="flex:3;background:#F2B33D"></div>
+          </div>
+          <ul>
+            <li><i style="background:#0E7C66"></i><b>201</b> estables</li>
+            <li><i style="background:#F2B33D"></i><b>3</b> en seguimiento</li>
+            <li><i style="background:#E8604C"></i><b>0</b> prioritarias</li>
+          </ul>
+        </div>
+        <p class="nota" style="margin-top:28px">El puntaje prioriza conversaciones de apoyo. <b>No es una predicción ni una sanción</b>: el dataset no tiene etiqueta de retiro, así que no hay modelo de machine learning.</p>
+      </div>
+      <div class="caso ap">
+        <p class="etq">Familia Benítez · REP-102 · al corte del dataset</p>
+        <div class="caso-c" style="margin-top:14px"><b>50<small> / 100</small></b><span class="nivel">Seguimiento</span></div>
+        <div class="escala" role="img" aria-label="Escala de 0 a 100 con cortes en 30 y 60; esta familia está en 50">
+          <div style="flex:30;background:#0E7C66"></div><div style="flex:30;background:#F2B33D"></div><div style="flex:40;background:#E8604C"></div><span class="aguja"></span>
+        </div>
+        <div class="escala-m"><span style="left:0">0</span><span style="left:30%">30</span><span style="left:60%">60</span><span>100</span></div>
+        <div class="fac">
+          <div class="fac-f"><b>Pensiones</b><em>40 / 50</em><div class="pista"><i style="width:80%;background:#0B1F24"></i></div><p>Renata tiene 4 meses en mora: 4 × 10 = 40.</p></div>
+          <div class="fac-f"><b>Asistencia</b><em>10,05 / 30</em><div class="pista"><i style="width:33.5%;background:#4FD1C5"></i></div><p>Sus faltas sin justificar pasaron de 0% en noviembre a 6,7% en diciembre: 6,7 × 1,5 = 10,05.</p></div>
+          <div class="fac-f"><b>Calificaciones</b><em>0 / 20</em><div class="pista"><i style="width:0%"></i></div><p>Sin caída entre los dos últimos parciales.</p></div>
+        </div>
+        <p class="fuente" style="margin-top:20px">40 + 10,05 + 0 = 50,05 → nivel medio. Calculado sobre <code>data/*.csv</code> con la consulta de <code>src/api/radar_permanencia</code>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== REPORTES ============================== -->
+<section class="claro" id="reportes">
+  <div class="wrap">
+    <div class="cab">
+      <p class="etq">Reportes</p>
+      <h2>El informe para dirección, en un clic.</h2>
+      <p class="lead">El botón del panel pide el PDF a la API; n8n consulta la base, arma el documento y Gotenberg lo convierte. Estos son PDF del repositorio, generados el 28 de noviembre de 2026 con la familia de prueba del equipo.</p>
+    </div>
+    <div class="hojas">
+      <figure class="fig ap"><a class="marco" href="assets/img/pdf-gen-1-1100.webp" target="_blank" rel="noopener">[[img pdf-gen-1 | 1100,560 | (max-width: 820px) 90vw, 370px | Primera página del reporte general de cartera y cobranza]]</a><figcaption><b>Reporte general.</b> Resumen del mes, principales deudores y promesas de pago de toda la institución.</figcaption></figure>
+      <figure class="fig ap"><a class="marco" href="assets/img/pdf-ind-1-1100.webp" target="_blank" rel="noopener">[[img pdf-ind-1 | 1100,560 | (max-width: 820px) 90vw, 370px | Primera página del informe individual del representante legal, con el teléfono oculto]]</a><figcaption><b>Informe individual.</b> Resumen de la familia de prueba. El teléfono está oculto en esta página.</figcaption></figure>
+      <figure class="fig ap"><a class="marco" href="assets/img/pdf-ind-4-1100.webp" target="_blank" rel="noopener">[[img pdf-ind-4 | 1100,560 | (max-width: 820px) 90vw, 370px | Última página del informe individual: promesas de pago, observaciones, base legal y código de verificación]]</a><figcaption><b>La última página.</b> El convenio en dos cuotas de la familia de prueba: 3 y 8 de diciembre.</figcaption></figure>
+    </div>
+    <div class="detalles sangria">
+      <div><b>Folio y código de verificación</b><span>Cada documento lleva un folio y los primeros 16 caracteres del SHA-256 de sus datos.</span></div>
+      <div><b>Base legal</b><span>Nota de confidencialidad y referencia a la Ley Orgánica de Protección de Datos Personales del Ecuador.</span></div>
+      <div><b>Propuesta redactada por IA</b><span>En el informe individual, la IA escribe un párrafo de 70 a 120 palabras con criterios fijos. Nunca promete becas ni descuentos.</span></div>
+      <div><b>Una persona aprueba</b><span>La propuesta termina pidiendo la aprobación de la autoridad institucional, y cada reporte queda en auditoría.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== VIDEO ============================== -->
+<section class="oscuro" id="video">
+  <div class="wrap">
+    <div class="cab">
+      <p class="etq">Video</p>
+      <h2>Órbita en 38 segundos.</h2>
+      <p class="lead">El sistema completo en una sola pasada, con las mismas cifras de esta página. Sin sonido.</p>
+    </div>
+    <div class="video ap"><video src="assets/video/orbita.mp4" poster="assets/video/poster.jpg" controls muted playsinline preload="none" width="1920" height="1080"></video></div>
+  </div>
+</section>
+
+<!-- ============================== CÓMO ESTÁ HECHO ============================== -->
+<section class="claro" id="hecho">
+  <div class="wrap">
+    <div class="cab">
+      <p class="etq">Cómo está hecho</p>
+      <h2>Piezas conocidas, bien conectadas.</h2>
+      <p class="lead">Supabase es la fuente de verdad y las reglas de cobranza viven en funciones SQL. n8n orquesta lo programado y lo conversacional. La API sirve al panel, calcula el radar y pide los reportes.</p>
+    </div>
+    <p class="cifras"><span><b>{{commits}}</b>commits en dos días</span><span><b>{{sql}}</b>scripts SQL</span><span><b>{{workflows}}</b>workflows de n8n</span><span><b>{{py}}</b>archivos Python</span></p>
+
+    <div class="diagrama ap">
+      <svg viewBox="0 0 1100 520" role="img" aria-label="Arquitectura: administración usa el panel web, que habla con la API; las familias usan WhatsApp, que habla con n8n; API y n8n leen y escriben en Supabase; n8n usa Claude, Gemini y Gotenberg">
+        <defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#4B605C"/></marker></defs>
+        <g font-family="Inter, system-ui, sans-serif" font-size="14" fill="#0B1F24">
+          <rect x="30" y="40" width="200" height="70" rx="14" fill="#0B1F24"/><text x="130" y="72" text-anchor="middle" fill="#EEF3EF" font-weight="600">Administración</text><text x="130" y="92" text-anchor="middle" fill="#9FB6B0" font-size="12">secretaría · dirección</text>
+          <rect x="30" y="400" width="200" height="70" rx="14" fill="#0B1F24"/><text x="130" y="432" text-anchor="middle" fill="#EEF3EF" font-weight="600">Familias</text><text x="130" y="452" text-anchor="middle" fill="#9FB6B0" font-size="12">representantes</text>
+          <rect x="300" y="30" width="230" height="90" rx="14" fill="#fff" stroke="#CFDAD5" stroke-width="1.5"/><text x="415" y="62" text-anchor="middle" font-weight="600">Panel web</text><text x="415" y="82" text-anchor="middle" fill="#4B605C" font-size="12">React + TypeScript</text><text x="415" y="100" text-anchor="middle" fill="#4B605C" font-size="12">promesas · radar · asistente</text>
+          <rect x="300" y="390" width="230" height="90" rx="14" fill="#0E7C66"/><text x="415" y="422" text-anchor="middle" fill="#fff" font-weight="600">WhatsApp · WaFloW</text><text x="415" y="442" text-anchor="middle" fill="#CFEDE4" font-size="12">texto · botones · notas de voz</text>
+          <rect x="600" y="30" width="220" height="90" rx="14" fill="#fff" stroke="#CFDAD5" stroke-width="1.5"/><text x="710" y="62" text-anchor="middle" font-weight="600">API FastAPI</text><text x="710" y="82" text-anchor="middle" fill="#4B605C" font-size="12">cobranza · radar · reportes</text><text x="710" y="100" text-anchor="middle" fill="#4B605C" font-size="12">auditoría · token interno</text>
+          <rect x="600" y="390" width="220" height="90" rx="14" fill="#C7F464"/><text x="710" y="422" text-anchor="middle" font-weight="600">n8n</text><text x="710" y="442" text-anchor="middle" fill="#3B4F2A" font-size="12">cobranza 08:00 y 17:00</text><text x="710" y="460" text-anchor="middle" fill="#3B4F2A" font-size="12">radar 05:00 · chatbots · PDF</text>
+          <rect x="600" y="205" width="220" height="100" rx="50" fill="#0B1F24"/><text x="710" y="245" text-anchor="middle" fill="#EEF3EF" font-weight="600">Supabase · PostgreSQL</text><text x="710" y="265" text-anchor="middle" fill="#9FB6B0" font-size="12">pensiones · casos · promesas</text><text x="710" y="283" text-anchor="middle" fill="#9FB6B0" font-size="12">funciones SQL · RLS · auditoría</text>
+          <rect x="890" y="330" width="180" height="64" rx="12" fill="#fff" stroke="#CFDAD5" stroke-width="1.5"/><text x="980" y="358" text-anchor="middle" font-weight="600">Claude · Gemini</text><text x="980" y="377" text-anchor="middle" fill="#4B605C" font-size="12">conversación y resumen</text>
+          <rect x="890" y="430" width="180" height="64" rx="12" fill="#fff" stroke="#CFDAD5" stroke-width="1.5"/><text x="980" y="458" text-anchor="middle" font-weight="600">Gotenberg</text><text x="980" y="477" text-anchor="middle" fill="#4B605C" font-size="12">HTML → PDF</text>
+          <g stroke="#4B605C" stroke-width="1.6" fill="none">
+            <path d="M230 75H296" marker-end="url(#fl)"/>
+            <path d="M232 435H296" marker-start="url(#fl)" marker-end="url(#fl)"/>
+            <path d="M530 75H596" marker-end="url(#fl)"/>
+            <path d="M532 435H596" marker-start="url(#fl)" marker-end="url(#fl)"/>
+            <path d="M710 120V201" marker-end="url(#fl)"/>
+            <path d="M710 390V309" marker-end="url(#fl)"/>
+            <path d="M790 120C860 180 860 330 790 388" stroke-dasharray="5 5" marker-start="url(#fl)" marker-end="url(#fl)"/>
+            <path d="M820 420C850 400 860 370 886 364" marker-end="url(#fl)"/>
+            <path d="M820 455H886" marker-end="url(#fl)"/>
+          </g>
+          <text x="872" y="250" fill="#4B605C" font-size="12">radar y</text><text x="872" y="266" fill="#4B605C" font-size="12">reportes</text>
+        </g>
+      </svg>
+    </div>
+
+    <h3 class="sub">El workflow de cobranza, tal como está en n8n</h3>
+    <div class="diagrama ap">{{wf07}}</div>
+    <p class="fuente">«{{wf07_nombre}}», dibujado desde el archivo exportado <code>n8n/colegio/07_cobranza_programada.json</code>: {{wf07_nodos}} nodos con sus nombres y conexiones. Arriba, la corrida de las 08:00 con WhatsApp y correo; abajo, el recordatorio de las 17:00.</p>
+
+    <h3 class="sub">Los workflows</h3>
+    <div class="tabla"><table>
+      <thead><tr><th>Workflow</th><th>Cuándo corre</th><th>Qué hace</th></tr></thead>
+      <tbody>
+        <tr><td><b>06 · Radar diario</b><span class="mod r">Radar</span></td><td class="mono">05:00</td><td>Llama a la API, que recalcula el puntaje de cada familia y deja auditoría.</td></tr>
+        <tr><td><b>07 · Cobranza programada</b><span class="mod p">Pacto</span></td><td class="mono">08:00 · 17:00</td><td>Ejecuta <code>cobranza_del_dia</code>, envía los mensajes del día por WhatsApp y correo, y marca cada notificación.</td></tr>
+        <tr><td><b>06 · Asistente de WhatsApp</b><span class="mod p">Pacto</span></td><td class="mono">mensaje entrante</td><td>Entiende texto, botones y notas de voz. Si la familia elige una salida, la registra tras el «CONFIRMO»; si pregunta, responde solo con los datos de esa familia. SALIR da de baja el número.</td></tr>
+        <tr><td><b>08 · Reporte general</b><span class="mod f">Fondo</span></td><td class="mono">a pedido</td><td>PDF institucional con <code>reporte_cobranza(mes)</code>.</td></tr>
+        <tr><td><b>09 · Informe individual</b><span class="mod f">Fondo</span></td><td class="mono">a pedido</td><td>PDF por familia con saldo, acuerdos y una propuesta redactada por IA para aprobación humana.</td></tr>
+        <tr><td><b>10 · Reportes para la API</b></td><td class="mono">a pedido</td><td>La dirección que usan los botones del panel. Elige el 08 o el 09 y devuelve el PDF.</td></tr>
+        <tr><td><b>11 · Chatbot administrativo</b></td><td class="mono">a pedido</td><td>El asistente de datos del panel: consulta la base y registra acuerdos o pagos tras confirmación.</td></tr>
+        <tr><td><b>12 · Revisión de registros</b><span class="mod r">Radar</span></td><td class="mono">a pedido</td><td>Lista, aprueba o rechaza a las familias nuevas que escriben por WhatsApp.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="sub">La API</h3>
+    <div class="tabla"><table>
+      <thead><tr><th>Método</th><th>Ruta</th><th>Para qué</th></tr></thead>
+      <tbody>
+        <tr><td><span class="m get">GET</span></td><td class="mono">/api/cobranza/promesas</td><td>Listado paginado con representante, estudiante y pensión</td></tr>
+        <tr><td><span class="m patch">PATCH</span></td><td class="mono">/api/cobranza/promesas/{id}</td><td>Editar monto, fecha, estado y abono</td></tr>
+        <tr><td><span class="m get">GET</span></td><td class="mono">/api/v1/radar/cases</td><td>Casos con puntaje, nivel, familia y factores</td></tr>
+        <tr><td><span class="m patch">PATCH</span></td><td class="mono">/api/v1/radar/cases/{id}/status</td><td>Seguimiento: abierto, en gestión o cerrado</td></tr>
+        <tr><td><span class="m post">POST</span></td><td class="mono">/api/v1/radar/calculate</td><td>Recalcular el radar (lo dispara n8n)</td></tr>
+        <tr><td><span class="m post">POST</span></td><td class="mono">/api/reportes</td><td>PDF general o individual</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="sub">Con qué está construido</h3>
+    <div class="pila">
+      <div><b>Panel</b>React 19, TypeScript, Vite, Tailwind 4</div>
+      <div><b>API</b>Python 3.11, FastAPI, SQLAlchemy</div>
+      <div><b>Datos</b>Supabase, PostgreSQL, RLS</div>
+      <div><b>Automatización</b>n8n en Railway</div>
+      <div><b>Canal</b>WhatsApp con WaFloW, correo</div>
+      <div><b>IA</b>Claude y Gemini</div>
+      <div><b>PDF</b>Gotenberg</div>
+      <div><b>Despliegue</b>AWS: EC2, S3 y CloudFront</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== DESPUÉS DEL HACKATHON ============================== -->
+<section class="papel" id="despues">
+  <div class="wrap">
+    <div class="cab">
+      <p class="etq">Después del hackathon</p>
+      <h2>Qué costaría, cómo se probaría y qué falta.</h2>
+      <p class="lead">Esta sección es una propuesta para discutir, no un resultado. Todavía no se han medido costos ni ahorros en un colegio real.</p>
+    </div>
+    <div class="tres">
+      <div class="bloque ap">
+        <p class="etq">Operarlo</p>
+        <h3 style="margin-top:8px">La infraestructura base</h3>
+        <p class="grande">≈ USD 38 <small>al mes</small></p>
+        <p>Con precios públicos de lista, más mensajes e IA según el uso.</p>
+        <table>
+          <tbody>
+            <tr><td>Supabase Pro<br><span style="color:var(--suave)">base de datos</span></td><td class="n">25,00</td></tr>
+            <tr><td>Railway Hobby<br><span style="color:var(--suave)">n8n y Gotenberg; incluye USD 5 de uso</span></td><td class="n">5,00</td></tr>
+            <tr><td>AWS EC2 t3.micro<br><span style="color:var(--suave)">API, bajo demanda</span></td><td class="n">≈ 7,60</td></tr>
+          </tbody>
+          <tfoot><tr><td>Base mensual</td><td class="n">≈ 37,60</td></tr></tfoot>
+        </table>
+        <p style="margin-top:14px">WhatsApp se cobra aparte, según el proveedor: 204 familias con cinco contactos son, como máximo, 1.020 mensajes al mes. La IA se paga por uso.</p>
+        <p class="fuente">Precios consultados en noviembre de 2026: <a href="https://supabase.com/pricing" target="_blank" rel="noopener">Supabase</a>, <a href="https://docs.railway.com/pricing/plans" target="_blank" rel="noopener">Railway</a>, <a href="https://aws.amazon.com/ec2/pricing/on-demand/" target="_blank" rel="noopener">AWS</a>, <a href="https://developers.facebook.com/docs/whatsapp/pricing" target="_blank" rel="noopener">WhatsApp</a>. No es una cotización.</p>
+      </div>
+      <div class="bloque ap">
+        <p class="etq">Probarlo</p>
+        <h3 style="margin-top:8px">Un piloto de ocho semanas</h3>
+        <p>En un colegio de unas 200 familias, con datos reales protegidos.</p>
+        <ol class="pasos">
+          <li><div><b>Preparación</b><span>Acuerdo de tratamiento de datos, consentimiento de las familias para WhatsApp, inicio de sesión y roles.</span></div></li>
+          <li><div><b>Dos semanas en modo sombra</b><span>Radar y reportes funcionando, sin enviar mensajes. Secretaría compara con su hoja.</span></div></li>
+          <li><div><b>Un ciclo completo con un grupo</b><span>Los cinco contactos del mes con un nivel o un curso.</span></div></li>
+          <li><div><b>Todo el colegio y medición</b><span>Pagos antes del día 10 y del 25, monto recuperado con acuerdos, promesas cumplidas, casos escalados, bajas del canal y horas de secretaría.</span></div></li>
+        </ol>
+      </div>
+      <div class="bloque ap">
+        <p class="etq">Cobrarlo</p>
+        <h3 style="margin-top:8px">Una hipótesis de precio</h3>
+        <p class="grande">USD 1 <small>por estudiante al mes</small></p>
+        <p>Es una hipótesis de trabajo para validar en el piloto; el precio no está definido.</p>
+        <table>
+          <tbody>
+            <tr><td>Colegio del dataset<br><span style="color:var(--suave)">240 estudiantes</span></td><td class="n">USD 240 al mes</td></tr>
+            <tr><td>Lo que factura en pensiones<br><span style="color:var(--suave)">según el reporte general</span></td><td class="n">USD 40.136 al mes</td></tr>
+            <tr><td>Peso de Órbita</td><td class="n">0,6%</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:14px">Por qué importa retener: una pensión base de USD 185 son USD 1.850 al año por estudiante. Una beca del 25% cuesta USD 462,50, cuatro veces menos que perderlo.</p>
+      </div>
+    </div>
+
+    <h3 class="sub">Frente a lo que suele usar un colegio</h3>
+    <div class="tabla"><table>
+      <thead><tr><th></th><th>Hoja de cálculo y WhatsApp a mano</th><th>Sistema de gestión académica</th><th>Botón o pasarela de pagos</th><th>Órbita</th></tr></thead>
+      <tbody>
+        <tr><td><b>Saber quién debe y desde cuándo</b></td><td class="med">A mano</td><td class="si">Sí</td><td class="med">Solo lo que pasa por ahí</td><td class="si">Sí</td></tr>
+        <tr><td><b>Recordatorios automáticos por WhatsApp</b></td><td class="no">No</td><td class="med">A veces, por correo o app</td><td class="med">A veces</td><td class="si">Sí: 5, 10, 15, 20 y 25</td></tr>
+        <tr><td><b>La familia acuerda un plazo en el chat</b></td><td class="no">No</td><td class="no">No</td><td class="no">No</td><td class="si">Sí, con confirmación</td></tr>
+        <tr><td><b>Cruza mora con asistencia y notas</b></td><td class="no">No</td><td class="med">Los datos están, en módulos separados</td><td class="no">No</td><td class="si">Sí, un puntaje por familia</td></tr>
+        <tr><td><b>Auditoría de cada acción</b></td><td class="no">No</td><td class="med">Parcial</td><td class="med">De pagos</td><td class="si">Sí</td></tr>
+        <tr><td><b>Cobra con tarjeta</b></td><td class="no">No</td><td class="med">A veces</td><td class="si">Sí</td><td class="no">No, todavía</td></tr>
+      </tbody>
+    </table></div>
+    <p class="fuente">Comparación por tipo de herramienta, sin marcas. Cada producto varía; es una guía para ubicar a Órbita, no un estudio de mercado.</p>
+
+    <h3 class="sub">Lo que sigue</h3>
+    <ol class="ruta">
+      <li><b>Inicio de sesión y roles</b><span>Lo primero antes de usar datos reales. Hoy el panel de la demostración está abierto a propósito.</span></li>
+      <li><b>Piloto con medición</b><span>Un colegio, ocho semanas, y las cifras de ahorro que hoy no existen.</span></li>
+      <li><b>Fondo de permanencia</b><span>Becas propuestas con evidencia y aprobadas por una persona. La tabla ya está en el modelo de datos.</span></li>
+      <li><b>Pagos en línea</b><span>Hoy los pagos se registran en el colegio; Órbita no mueve dinero.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================== IA ============================== -->
+<section class="oscuro" id="ia">
+  <div class="wrap">
+    <div class="cab">
+      <p class="etq">IA con límites</p>
+      <h2>La IA conversa y redacta. Las reglas deciden.</h2>
+      <p class="lead">Todo el prototipo usa el dataset sintético de la organización: 240 estudiantes, 18.480 registros de asistencia, 10.080 notas y 2.400 pensiones. Ninguno de esos datos corresponde a personas reales.</p>
+    </div>
+    <div class="sino sangria">
+      <div class="y"><h3>Qué hace</h3><ul>
+        <li>Responde por WhatsApp las dudas de una familia, solo con los datos de su propia ficha.</li>
+        <li>Transcribe notas de voz.</li>
+        <li>Redacta la propuesta del informe individual, que una persona aprueba.</li>
+        <li>Responde preguntas de administración sobre la cartera.</li>
+      </ul></div>
+      <div class="x"><h3>Qué no hace</h3><ul>
+        <li>No calcula el puntaje del radar: es una fórmula fija.</li>
+        <li>No crea promesas ni decide montos o fechas: lo hacen funciones SQL.</li>
+        <li>No decide a quién escribir: lo decide el calendario.</li>
+        <li>No aprueba becas, descuentos ni condonaciones.</li>
+        <li>No se entrenó con datos del colegio.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== ESTADO Y EQUIPO ============================== -->
+<section class="claro" id="estado">
+  <div class="wrap">
+    <div class="cab">
+      <p class="etq">Estado del proyecto</p>
+      <h2>Qué funciona hoy y qué falta.</h2>
+    </div>
+    <div class="sangria">
+      <div class="tabla"><table>
+        <thead><tr><th>Entregable</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td>Esquema Supabase, vistas y funciones de cobranza</td><td><span class="est ok">Listo</span></td></tr>
+          <tr><td>API FastAPI: cobranza, pensiones, notificaciones, radar y reportes</td><td><span class="est ok">Listo</span></td></tr>
+          <tr><td>Panel: promesas, radar y asistente de datos</td><td><span class="est ok">Listo</span></td></tr>
+          <tr><td>Cobranza programada y asistente de WhatsApp</td><td><span class="est ok">En producción, con la familia de prueba</span></td></tr>
+          <tr><td>Reportes PDF general e individual</td><td><span class="est ok">Listo</span></td></tr>
+          <tr><td>Becas automáticas</td><td><span class="est pend">Fuera de alcance</span></td></tr>
+          <tr><td>Inicio de sesión y roles</td><td><span class="est pend">Pendiente</span></td></tr>
+          <tr><td>Cobro con tarjeta</td><td><span class="est pend">No incluido</span></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="cab" id="equipo" style="margin-top:clamp(64px,8vw,112px);scroll-margin-top:92px">
+      <p class="etq">Equipo</p>
+      <h2>Equipo 3 · Oreo</h2>
+      <p class="lead">Las personas que construyeron Órbita en el Hackathon EduTech 2026.</p>
+    </div>
+    <div class="equipo">
+      <div class="persona"><b>Oscar<br>Lara</b></div>
+      <div class="persona"><b>Gabriel<br>Minda</b></div>
+      <div class="persona"><b>Diego<br>Ruiz</b></div>
+      <div class="persona"><b>Carolina<br>Ilguan</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== CORRERLO ============================== -->
+<section class="oscuro" id="correrlo">
+  <div class="wrap">
+    <div class="cab">
+      <p class="etq">Para desarrolladores</p>
+      <h2>Del repositorio a funcionando.</h2>
+      <p class="lead">La guía completa, con credenciales y despliegue en AWS, está en el <a href="https://github.com/os-devsec/edutech26-t3-oreo#cómo-correrlo" target="_blank" rel="noopener">README del repositorio</a>.</p>
+    </div>
+    <div class="terms">
+      <div class="term"><div class="term-b">1 · base de datos</div><pre><span class="c"># SQL Editor de Supabase, en orden desde el 03</span>
+supabase/colegio/03_permanencia.sql
+supabase/colegio/04_carga_permanencia.sql
+supabase/colegio/05_cobranza_funciones.sql
+<span class="c"># … hasta 17_revision_registros.sql</span></pre></div>
+      <div class="term"><div class="term-b">2 · api</div><pre><span class="p">$</span> cd src &amp;&amp; python -m venv .venv
+<span class="p">$</span> source .venv/bin/activate
+<span class="p">$</span> pip install -r requirements.txt
+<span class="p">$</span> cp .env.example .env   <span class="c"># DATABASE_URL, N8N_*</span>
+<span class="p">$</span> uvicorn main:app --reload --port 8000</pre></div>
+      <div class="term"><div class="term-b">3 · panel</div><pre><span class="p">$</span> cd src/web
+<span class="p">$</span> npm install
+<span class="p">$</span> npm run dev          <span class="c"># http://localhost:5173</span></pre></div>
+      <div class="term"><div class="term-b">4 · n8n</div><pre><span class="c"># importa los workflows de n8n/ y configura:</span>
+Supabase n8n_app · WaFloW · Claude y Gemini
+<span class="c"># reportes PDF: un contenedor de Gotenberg</span></pre></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="oscuro">
+  <div class="wrap">
+    <p class="pie-l">Ninguna familia<br>sale de <em>órbita.</em></p>
+    <div class="pie-e">
+      <a class="btn btn-1" href="https://github.com/os-devsec/edutech26-t3-oreo" target="_blank" rel="noopener">Ver el código ↗</a>
+      <a class="btn btn-2" href="#video">Ver el video</a>
+      <a class="btn btn-2" href="plano.html">Versión en un solo archivo</a>
+    </div>
+    <div class="pie-n">
+      <p>Órbita es el producto. «Unidad Educativa Colegio 360» es el colegio ficticio de la demostración y el nombre de trabajo que todavía aparece en parte del repositorio.</p>
+      <p>Equipo 3 · Oreo · Hackathon EduTech 2026. Código con licencia MIT. Dataset sintético de la organización, licencia CC0. Las marcas de terceros pertenecen a sus dueños.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
